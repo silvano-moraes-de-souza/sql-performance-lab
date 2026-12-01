@@ -145,7 +145,7 @@ Depois da cronometragem, o resultado de cada variante é buscado e comparado com
 | Comparar as linhas de resultado de cada variante | Confiar na reescrita | Paginação keyset e reescritas de range são fáceis de errar sutilmente (off by one, fuso). O benchmark se recusa a salvar uma correção que mude a resposta. |
 | Parâmetros escolhidos a partir dos dados (o cliente mais ocupado, o e-mail do meio) | ids fixos | Funciona em qualquer escala e evita escolher um caso fácil por acidente. |
 | `VACUUM (ANALYZE)` depois de carregar | Só `ANALYZE` | Index-only scans precisam do visibility map, que só o VACUUM define. |
-| Configuração padrão do Postgres | `work_mem`, `shared_buffers` ajustados | A ideia é desenho de consulta e índice; ajustar borraria qual mudança fez o quê. |
+| Configuração padrão do Postgres | `work_mem`, `shared_buffers` ajustados | O objetivo é o desenho da consulta e do índice; ajustar o servidor borraria qual mudança fez o quê. |
 
 
 ## Testes
